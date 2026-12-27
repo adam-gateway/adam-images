@@ -38,6 +38,7 @@ on:
       - tools/image-size.sh
       - .github/workflows/agent-canvas.yml
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     paths:
       - agent-canvas/**
       - toolchains/**
@@ -60,13 +61,16 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: vymalo/another-agentic-images/agent-canvas
 
+# A pull request's group is its number, not its ref: once merged, `github.ref` is main. The run its closing starts skips every job
+# and takes the group, so GitHub cancels what is still queued or running at once, with no runner.
 concurrency:
-  group: agent-canvas-${{ github.ref }}
+  group: agent-canvas-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     name: Build agent-canvas
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
