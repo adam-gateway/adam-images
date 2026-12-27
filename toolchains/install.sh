@@ -39,6 +39,8 @@
 #   CARGO_NEXTEST_SHA256    sha256 of its x86_64-unknown-linux-gnu .tar.gz
 #   CARGO_DENY_VERSION      cargo-deny
 #   CARGO_DENY_SHA256       sha256 of its x86_64-unknown-linux-musl .tar.gz
+#   CRATESTACK_VERSION      cratestack, the CrateStack CLI, without the leading v
+#   CRATESTACK_SHA256       sha256 of its x86_64-unknown-linux-gnu .tar.gz (needs glibc 2.39)
 #   CLAUDE_CODE_VERSION     @anthropic-ai/claude-code
 #   CODEX_VERSION           @openai/codex
 #   OPENCODE_VERSION        opencode-ai
@@ -98,6 +100,7 @@ set -eu
   "${CARGO_BINSTALL_VERSION:?}" "${CARGO_BINSTALL_SHA256:?}" "${JUST_VERSION:?}" "${JUST_SHA256:?}" \
   "${CARGO_NEXTEST_VERSION:?}" "${CARGO_NEXTEST_SHA256:?}" \
   "${CARGO_DENY_VERSION:?}" "${CARGO_DENY_SHA256:?}" \
+  "${CRATESTACK_VERSION:?}" "${CRATESTACK_SHA256:?}" \
   "${CLAUDE_CODE_VERSION:?}" "${CODEX_VERSION:?}" \
   "${OPENCODE_VERSION:?}" "${OBSCURA_VERSION:?}" "${OBSCURA_SHA256:?}" \
   "${GO_VERSION:?}" "${GO_SHA256:?}" "${GOPLS_VERSION:?}" \
@@ -194,7 +197,7 @@ CARGO_HOME=/opt/cargo "${work}/rustup-init" -y --no-modify-path --profile minima
   -t wasm32-unknown-unknown
 
 # ---- Cargo tools (release binaries) --------------------------------------
-# just, cargo-nextest and cargo-deny from their own releases. cargo-binstall is
+# just, cargo-nextest, cargo-deny and cratestack from their own releases. cargo-binstall is
 # only shipped for the agent's use: the build does not install with it, because
 # it takes the newest version and most releases give it nothing to verify.
 gh=https://github.com
@@ -207,12 +210,15 @@ fetch "${gh}/nextest-rs/nextest/releases/download/cargo-nextest-${CARGO_NEXTEST_
 deny_base="cargo-deny-${CARGO_DENY_VERSION}-x86_64-unknown-linux-musl"
 fetch "${gh}/EmbarkStudios/cargo-deny/releases/download/${CARGO_DENY_VERSION}/${deny_base}.tar.gz" \
   "${work}/cargo-deny.tgz" "$CARGO_DENY_SHA256"
+fetch "${gh}/cratestack/cratestack/releases/download/v${CRATESTACK_VERSION}/cratestack-cli-x86_64-unknown-linux-gnu-v${CRATESTACK_VERSION}.tar.gz" \
+  "${work}/cratestack.tgz" "$CRATESTACK_SHA256"
 # The trap above removes these files with the rest of $work.
 tar -xzf "${work}/cargo-binstall.tgz" -C "$work" cargo-binstall
 tar -xzf "${work}/just.tgz" -C "$work" just
 tar -xzf "${work}/cargo-nextest.tgz" -C "$work" cargo-nextest
 tar -xzf "${work}/cargo-deny.tgz" -C "$work" --strip-components=1 "${deny_base}/cargo-deny"
-for tool in cargo-binstall just cargo-nextest cargo-deny; do
+tar -xzf "${work}/cratestack.tgz" -C "$work" cratestack
+for tool in cargo-binstall just cargo-nextest cargo-deny cratestack; do
   install -m 0755 "${work}/${tool}" "/opt/cargo/bin/${tool}"
 done
 

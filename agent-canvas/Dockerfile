@@ -63,6 +63,11 @@ ARG CARGO_NEXTEST_VERSION=0.9.154
 ARG CARGO_NEXTEST_SHA256=4168dffaa1d41dd9490c7027e4f59fe654d0a139cebcc96bf418d42c7c4b0e31
 ARG CARGO_DENY_VERSION=0.22.3
 ARG CARGO_DENY_SHA256=f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c
+# CrateStack CLI, for the schemas of CrateStack services. The digest is the one the release states:
+# https://github.com/cratestack/cratestack/releases/download/v<version>/cratestack-cli-x86_64-unknown-linux-gnu-v<version>.tar.gz.sha256
+# (compared with the downloaded file on 2026-12-27).
+ARG CRATESTACK_VERSION=0.25.0
+ARG CRATESTACK_SHA256=c3d98e70233bb0605c2ea64b8c2f16aa72b48f8755c9abbea7d5f2eb63b12640
 # Coding-agent CLIs (for signing in and for terminal use). The ACP adapters
 # Agent Canvas drives them through are NOT installed here — upstream already
 # bundles them (see the install step). Resolved from the npm registry; bump
@@ -162,6 +167,7 @@ RUN bash -lc 'set -e; \
       test "$(just --version)" = "just ${JUST_VERSION}"; \
       cargo nextest --version | grep -F "cargo-nextest ${CARGO_NEXTEST_VERSION} "; \
       test "$(cargo deny --version)" = "cargo-deny ${CARGO_DENY_VERSION}"; \
+      test "$(cratestack --version)" = "cratestack ${CRATESTACK_VERSION}"; \
       rustup --version 2>/dev/null | grep -F "rustup ${RUSTUP_VERSION} "; sccache --version; cargo binstall -V; \
       flutter --version; dart --version; node --version; command -v pnpm; \
       claude --version; codex --version; opencode --version; command -v claude-agent-acp; command -v codex-acp; \

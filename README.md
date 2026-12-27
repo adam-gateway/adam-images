@@ -59,7 +59,7 @@ Every tool the images bake in and the `ARG` that pins it, generated from the Doc
 | Python (python-build-standalone) | `PYTHON_VERSION` | — | 3.14.11 | inherited |
 | Python build tag | `PYTHON_BUILD_TAG` | — | 20261208 | inherited |
 | fsp | `FSP_VERSION` | — | — | 0.26.0 |
-| cratestack | `CRATESTACK_VERSION` | — | — | 0.20.6 |
+| cratestack | `CRATESTACK_VERSION` | 0.25.0 | 0.25.0 | 0.20.6 |
 | sqlx | `SQLX_CLI_VERSION` | — | — | 0.9.1 |
 | flutter_rust_bridge_codegen | `FLUTTER_RUST_BRIDGE_CODEGEN_VERSION` | — | — | 2.13.0 |
 | cargo-ndk | `CARGO_NDK_VERSION` | — | — | 4.1.2 |
