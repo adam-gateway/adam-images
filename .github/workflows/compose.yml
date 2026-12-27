@@ -18,6 +18,7 @@ on:
       - mise.toml
       - .github/workflows/compose.yml
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     paths:
       - compose.yaml
       - dev/**
@@ -29,13 +30,16 @@ on:
 permissions:
   contents: read
 
+# A pull request's group is its number, not its ref: once merged, `github.ref` is main. The run its closing starts skips every job
+# and takes the group, so GitHub cancels what is still queued or running at once, with no runner.
 concurrency:
-  group: compose-${{ github.ref }}
+  group: compose-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   compose:
     name: Compose
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
