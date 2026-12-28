@@ -21,11 +21,15 @@ Please reproduce against your own machine. Do not test against a deployment you 
 
 ## Scope
 
-In scope: what this repository builds and how it builds it. Of particular interest: a secret left in an image layer, a
-download that is not pinned and verified, a file or directory that gives a process more access than the layout contract in
-[`CLAUDE.md`](CLAUDE.md) says, and a way the images run as root where they should not. A vulnerability in a tool we bake
-in (Rust, Node, a coding-agent CLI, the obscura browser) or in a base image is best reported to that project; tell us
-too if our pin or our configuration makes it worse.
+In scope: what this repository builds and how it builds it. These are of particular interest:
+
+- a secret left in an image layer
+- a download that is not pinned and verified
+- a file or directory that gives a process more access than the layout contract in [`CLAUDE.md`](CLAUDE.md) says
+- a way the images run as root where they should not
+
+Report a vulnerability in a base image, or in a tool we bake in, to that project. Examples are Rust, Node, a
+coding-agent CLI and the obscura browser. Tell us too if our pin or our configuration makes it worse.
 
 ## Known limitations need no report
 
@@ -42,3 +46,11 @@ ordinary issue or pull request.
 
 Fixes ship as a new image tag built from `main`. A published immutable tag is not patched, so move your pin to the new
 tag.
+
+## How we check this repository
+
+GitHub CodeQL and OpenSSF Scorecard run once a week ([`security.yml`](.github/workflows/security.yml)). The "Security scan" badge
+says that the last scan finished. It does not say that the scan found nothing.
+
+We are preparing for ISO/IEC 27001 and have no certificate. That standard certifies how a company manages information
+security, never a repository or a product.

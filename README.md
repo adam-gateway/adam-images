@@ -1,5 +1,8 @@
 # another-agentic-images
 
+[![Security scan](https://github.com/vymalo/another-agentic-images/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/vymalo/another-agentic-images/actions/workflows/security.yml)
+[![ISO/IEC 27001: in preparation](https://img.shields.io/badge/ISO%2FIEC%2027001-in%20preparation-lightgrey)](SECURITY.md#how-we-check-this-repository)
+
 Container images for the another-agentic family (another-agentic-platform, another-agentic-system) and for self-hosting [OpenHands](https://github.com/OpenHands/OpenHands) Agent Canvas, with the toolchains already in them.
 
 | Image | What |
