@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 #
-# ghcr.io/vymalo/another-agentic-images/app-factory — workspace image extended
+# ghcr.io/adam-gateway/adam-images/app-factory — workspace image extended
 # with App Factory tooling (Fespalier CLI, CrateStack CLI, SQLx CLI, and Android
 # SDK cmdline-tools + OpenJDK 21).
 #
 # Build from the REPO ROOT:
 #   docker buildx build -f app-factory/Dockerfile .
 # Or against a locally built workspace image:
-#   docker buildx build -f app-factory/Dockerfile --build-arg BASE_IMAGE=another-agentic-images/workspace:local .
+#   docker buildx build -f app-factory/Dockerfile --build-arg BASE_IMAGE=adam-images/workspace:local .
 #
 # amd64 only (inherited from workspace: Flutter and x86_64 release tarballs).
 
@@ -50,7 +50,7 @@ ARG ANDROID_BUILD_TOOLS=36.1.0
 # so the template's Android build asks for exactly this one.
 ARG ANDROID_NDK_VERSION=28.2.13676358
 
-LABEL org.opencontainers.image.source="https://github.com/vymalo/another-agentic-images" \
+LABEL org.opencontainers.image.source="https://github.com/adam-gateway/adam-images" \
       org.opencontainers.image.description="App Factory workspace: Rust, Flutter/Dart, Node, fsp, cratestack, sqlx, flutter_rust_bridge_codegen, cargo-ndk and the Android SDK + NDK on Debian" \
       org.opencontainers.image.licenses="MIT"
 

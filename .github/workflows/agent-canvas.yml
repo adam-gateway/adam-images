@@ -1,6 +1,6 @@
 name: Build agent-canvas image
 
-# Builds ghcr.io/vymalo/another-agentic-images/agent-canvas from agent-canvas/Dockerfile.
+# Builds ghcr.io/adam-gateway/adam-images/agent-canvas from agent-canvas/Dockerfile.
 # The build context is the repo root: the Dockerfile bind-mounts toolchains/,
 # the install script it shares with the workspace image (workspace.yml).
 #
@@ -59,7 +59,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: vymalo/another-agentic-images/agent-canvas
+  IMAGE_NAME: adam-gateway/adam-images/agent-canvas
 
 # A pull request's group is its number, not its ref: once merged, `github.ref` is main. The run its closing starts skips every job
 # and takes the group, so GitHub cancels what is still queued or running at once, with no runner.

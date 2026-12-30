@@ -6,7 +6,7 @@ nothing in production itself.
 ```mermaid
 flowchart LR
   up["Upstreams<br/>[External]<br/>Debian, the Agent Canvas image, release downloads"]
-  imgs["another-agentic-images<br/>[System: Dockerfiles, sh]<br/>Builds and smoke-tests the images"]
+  imgs["adam-images<br/>[System: Dockerfiles, sh]<br/>Builds and smoke-tests the images"]
   reg["ghcr.io<br/>[External: registry]<br/>Holds the published images"]
   adam["adam-rs coder<br/>[System]<br/>Runs on workspace"]
   af["App Factory coder agents<br/>[System]<br/>Run on app-factory"]

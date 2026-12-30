@@ -1,6 +1,6 @@
 name: Build app-factory image
 
-# Builds ghcr.io/vymalo/another-agentic-images/app-factory from
+# Builds ghcr.io/adam-gateway/adam-images/app-factory from
 # app-factory/Dockerfile: extends the workspace image with App Factory tooling
 # (fsp, cratestack, sqlx, OpenJDK 21, and Android SDK cmdline-tools).
 # Mirrors workspace.yml.
@@ -58,8 +58,8 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: vymalo/another-agentic-images/app-factory
-  WORKSPACE_IMAGE: ghcr.io/vymalo/another-agentic-images/workspace:latest
+  IMAGE_NAME: adam-gateway/adam-images/app-factory
+  WORKSPACE_IMAGE: ghcr.io/adam-gateway/adam-images/workspace:latest
 
 # A pull request's group is its number, not its ref: once merged, `github.ref` is main. The run its closing starts skips every job
 # and takes the group, so GitHub cancels what is still queued or running at once, with no runner.

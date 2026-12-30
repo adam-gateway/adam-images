@@ -1,14 +1,14 @@
 # Roadmap
 
-This is the roadmap of another-agentic-images: the toolchain container images that agents work in. It says what is
+This is the roadmap of adam-images: the toolchain container images that agents work in. It says what is
 built, what is left, and where you can help. Its items come from the family's roadmap as it was on 2026-11-28, and
 each keeps its date.
 
 The other repositories of the family keep their own roadmaps:
-[another-agentic-system](https://github.com/vymalo/another-agentic-system/blob/main/ROADMAP.md),
-[another-adam-rs](https://github.com/vymalo/another-adam-rs/blob/main/ROADMAP.md) and
-[another-agentic-platform](https://github.com/vymalo/another-agentic-platform/blob/main/ROADMAP.md).
-The milestones and their epics are in another-agentic-system, which this page calls sys.
+[adam-system](https://github.com/adam-gateway/adam-system/blob/main/ROADMAP.md),
+[adam-rs](https://github.com/adam-gateway/adam-rs/blob/main/ROADMAP.md) and
+[adam-platform](https://github.com/adam-gateway/adam-platform/blob/main/ROADMAP.md).
+The milestones and their epics are in adam-system, which this page calls sys.
 
 ## Where it stands (2026-12-18)
 
@@ -19,10 +19,10 @@ dev-container checks in CI. The last runs on `main` passed: the workspace and ag
 
 **Proven on `main` on 2026-12-10.** The image builds for `ad9df5b` passed (conclusion `success`). The workspace and
 agent-canvas builds ran the language-server check, which now proves ten servers, including the six of adam-rs ADR 0091
-([#21](https://github.com/vymalo/another-agentic-images/issues/21)). The `workspace` smoke test proves the pinned
+([#21](https://github.com/adam-gateway/adam-images/issues/21)). The `workspace` smoke test proves the pinned
 Python 3.14.11.
 
-**Go 1.27.5, 2026-12-16 ([#47](https://github.com/vymalo/another-agentic-images/pull/47)).** `GO_VERSION` and `GO_SHA256` moved
+**Go 1.27.5, 2026-12-16 ([#47](https://github.com/adam-gateway/adam-images/pull/47)).** `GO_VERSION` and `GO_SHA256` moved
 in both Dockerfiles, and gopls is rebuilt with that Go. Proof: `sh tools/check-pins.sh` and the `Build workspace` and
 `Build agent-canvas` jobs for `e0ada7d`, all `success`. The Trivy result that motivated it is read in
 adam-rs#993, not re-run here.
@@ -32,9 +32,9 @@ language servers, Python and Go 1.27.5 reach the coder. `compose.yaml` pins the 
 
 **Built and proven: image signing.** The three image workflows sign the pushed digest with cosign, keyless, and verify it
 right after against their own workflow identity. The first signing runs on `main` passed: `workspace`
-([50438189271](https://github.com/vymalo/another-agentic-images/actions/runs/50438189271)), then on 2026-12-25
-`agent-canvas` ([51738881215](https://github.com/vymalo/another-agentic-images/actions/runs/51738881215)) and
-`app-factory` ([51738881252](https://github.com/vymalo/another-agentic-images/actions/runs/51738881252)).
+([50438189271](https://github.com/adam-gateway/adam-images/actions/runs/50438189271)), then on 2026-12-25
+`agent-canvas` ([51738881215](https://github.com/adam-gateway/adam-images/actions/runs/51738881215)) and
+`app-factory` ([51738881252](https://github.com/adam-gateway/adam-images/actions/runs/51738881252)).
 
 **Decided: no linux/arm64.** There is no linux/arm64 build, and none is planned (the owner decided on 2026-12-10;
 [the image guide](docs/images.md)).
@@ -67,7 +67,7 @@ or what has never run.
 
 | Needs more time | Why it is big | Card |
 |---|---|---|
-| Proving a pin bump on real work | The smoke test proves tools start; only real tasks in a run pod prove they work, and that waits for R3 | [sys#359](https://github.com/vymalo/another-agentic-system/issues/359) |
+| Proving a pin bump on real work | The smoke test proves tools start; only real tasks in a run pod prove they work, and that waits for R3 | [sys#359](https://github.com/adam-gateway/adam-system/issues/359) |
 
 ## Where this repository's work sits
 
@@ -75,7 +75,7 @@ The family ships in steps, agreed with the owner on 2026-11-19: layer 2 (chat in
 person's computer). R3 follows: agents in the cloud, safe for many people. The steps name no must of this
 repository. Its work is part of one track:
 
-- **No Podman** ([sys#359](https://github.com/vymalo/another-agentic-system/issues/359)), decided on 2026-11-19, with
+- **No Podman** ([sys#359](https://github.com/adam-gateway/adam-system/issues/359)), decided on 2026-11-19, with
   adam, sys and plat. A repository's own environment becomes a run pod of its image. The track is exempt from the
   release rule (the owner, 2026-11-19), so it merges as it is built.
 
@@ -85,7 +85,7 @@ No good first issue is open in this repository today. Ask in the family's other 
 
 ## How the work is organised
 
-Decisions are ADRs in another-agentic-system and another-adam-rs, and `AD-NNN` entries in another-agentic-platform.
+Decisions are ADRs in adam-system and adam-rs, and `AD-NNN` entries in adam-platform.
 This repository keeps its rules in its README and CLAUDE.md.
 
 ## How to help

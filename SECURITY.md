@@ -4,7 +4,7 @@
 
 Use GitHub's private vulnerability reporting: open the repository's **Security** tab and choose
 **Report a vulnerability**, or go to
-<https://github.com/vymalo/another-agentic-images/security/advisories/new>.
+<https://github.com/adam-gateway/adam-images/security/advisories/new>.
 
 **Do not open a public issue, a pull request or a discussion for a vulnerability.** A public report gives everyone the
 details before there is a fix.
@@ -38,7 +38,7 @@ ordinary issue or pull request.
 
 - The shared package cache at `/cache` is **one trust domain**: every run that mounts it trusts everything on it.
   It is described in [`docs/package-caches.md`](docs/package-caches.md). The effect on isolation between people is
-  [adam ADR 0041, "Known limits, not built"](https://github.com/vymalo/another-adam-rs/blob/main/docs/decisions/0041-a-run-pod-sees-only-its-own-run.md#known-limits-not-built).
+  [adam ADR 0041, "Known limits, not built"](https://github.com/adam-gateway/adam-rs/blob/main/docs/decisions/0041-a-run-pod-sees-only-its-own-run.md#known-limits-not-built).
 - The hardening work on the [roadmap](ROADMAP.md):
   the tickets labelled `security`.
 

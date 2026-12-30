@@ -14,7 +14,7 @@ The caches of cargo, Go modules and pnpm live in `/cache`, not in the home, whic
 securityContext: { fsGroup: 10001 }          # or chown the volume once, where the driver ignores fsGroup
 containers:
   - name: agent
-    image: ghcr.io/vymalo/another-agentic-images/workspace:<tag>
+    image: ghcr.io/adam-gateway/adam-images/workspace:<tag>
     volumeMounts: [{ name: cache, mountPath: /cache }]
 volumes:
   - name: cache

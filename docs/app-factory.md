@@ -1,6 +1,6 @@
 # The `app-factory` image
 
-`ghcr.io/vymalo/another-agentic-images/app-factory`: extends [`workspace`](workspace.md) (`ARG BASE_IMAGE`, pinned by tag and digest) with the CLI and Android SDK/NDK toolchains needed by the App Factory coder agents (`another-agentic-system` `compose.factory.yaml`).
+`ghcr.io/adam-gateway/adam-images/app-factory`: extends [`workspace`](workspace.md) (`ARG BASE_IMAGE`, pinned by tag and digest) with the CLI and Android SDK/NDK toolchains needed by the App Factory coder agents (`another-agentic-system` `compose.factory.yaml`).
 
 | Tool | Version | Location | Notes |
 |---|---|---|---|
@@ -16,13 +16,13 @@
 - **Inherited from `workspace`:** `rust-analyzer`, Rust `1.100.0`, Flutter `3.50.1`, Dart SDK (`dart language-server --protocol=lsp`), Node `26.14.0`, Go `1.27.5` + `gopls`, TypeScript + Pyright LSPs, coding-agent CLIs, `obscura`, `agent` (`10001:10001`), `/cache` (`1777`), `devcontainer.metadata`, and `ENTRYPOINT ["tini", "--"]`.
 - **Container-only:** contains zero Kubernetes/Helm/CNPG tools (`kubectl`, `helm`, `kustomize`, `cnpg`).
 - **Tags:** `<rust toolchain>-<sha7>` (immutable) and `latest` (moving), matching `workspace`.
-- **Building locally against an unpushed `workspace` build:** `docker buildx build -f app-factory/Dockerfile --build-arg BASE_IMAGE=another-agentic-images/workspace:local .`.
+- **Building locally against an unpushed `workspace` build:** `docker buildx build -f app-factory/Dockerfile --build-arg BASE_IMAGE=adam-images/workspace:local .`.
 
 **Signature:** signed and verified as [the `workspace` image](workspace.md) is, by [`app-factory.yml`](../.github/workflows/app-factory.yml). Images published before signing started (December 2026) have no signature. Verify before you pin:
 
 ```sh
-cosign verify ghcr.io/vymalo/another-agentic-images/app-factory:<tag> \
-  --certificate-identity "https://github.com/vymalo/another-agentic-images/.github/workflows/app-factory.yml@refs/heads/main" \
+cosign verify ghcr.io/adam-gateway/adam-images/app-factory:<tag> \
+  --certificate-identity "https://github.com/adam-gateway/adam-images/.github/workflows/app-factory.yml@refs/heads/main" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

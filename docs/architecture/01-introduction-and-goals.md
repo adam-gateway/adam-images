@@ -1,6 +1,6 @@
 # 1. Introduction and goals
 
-another-agentic-images builds container images with the toolchains already in them. The another-agentic family runs its
+adam-images builds container images with the toolchains already in them. The another-agentic family runs its
 coder agents in them, and people use them to self-host OpenHands Agent Canvas or as a dev container base.
 
 ## Why the images exist

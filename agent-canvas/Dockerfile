@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# ghcr.io/vymalo/another-agentic-images/agent-canvas — OpenHands Agent Canvas with
+# ghcr.io/adam-gateway/adam-images/agent-canvas — OpenHands Agent Canvas with
 # the Rust + Flutter/Dart + Node toolchains baked in.
 #
 # Why: the upstream image ships Node, Python, git and gcc, but no Rust or
@@ -70,7 +70,7 @@ ARG CARGO_DENY_SHA256=f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763
 ARG CLAUDE_CODE_VERSION=2.1.332
 ARG CODEX_VERSION=0.172.0
 # OpenCode (npm `opencode-ai`): the TUI/CLI, `opencode serve`/`web`, and
-# `opencode acp` (ACP over stdio) — the coding engine another-agentic-platform's
+# `opencode acp` (ACP over stdio) — the coding engine adam-platform's
 # harness drives. Its postinstall selects the native binary, so scripts stay on.
 ARG OPENCODE_VERSION=1.19.6
 # obscura, a headless browser CLI with its own renderer (screenshots without
@@ -113,7 +113,7 @@ ARG TAPLO_SHA256=8fe196b894ccf9072f98d4e1013a180306e17d244830b03986ee5e8eabeb615
 ARG TOOLCHAIN_USER=openhands
 ARG TOOLCHAIN_HOME=/home/openhands
 
-LABEL org.opencontainers.image.source="https://github.com/vymalo/another-agentic-images" \
+LABEL org.opencontainers.image.source="https://github.com/adam-gateway/adam-images" \
       org.opencontainers.image.description="OpenHands Agent Canvas with Rust, Flutter/Dart and Node toolchains baked in" \
       org.opencontainers.image.licenses="MIT"
 

@@ -1,6 +1,6 @@
 # The `agent-canvas` image
 
-`ghcr.io/vymalo/another-agentic-images/agent-canvas`: upstream `ghcr.io/openhands/agent-canvas` with these added:
+`ghcr.io/adam-gateway/adam-images/agent-canvas`: upstream `ghcr.io/openhands/agent-canvas` with these added:
 
 | Ecosystem | Baked in |
 |---|---|
@@ -50,8 +50,8 @@
 **Signature:** signed and verified as [the `workspace` image](workspace.md) is, by [`agent-canvas.yml`](../.github/workflows/agent-canvas.yml). Images published before signing started (December 2026) have no signature. Verify before you pin:
 
 ```sh
-cosign verify ghcr.io/vymalo/another-agentic-images/agent-canvas:<tag> \
-  --certificate-identity "https://github.com/vymalo/another-agentic-images/.github/workflows/agent-canvas.yml@refs/heads/main" \
+cosign verify ghcr.io/adam-gateway/adam-images/agent-canvas:<tag> \
+  --certificate-identity "https://github.com/adam-gateway/adam-images/.github/workflows/agent-canvas.yml@refs/heads/main" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

@@ -23,7 +23,7 @@
 #
 # Every credential below is a dummy. Ports bind to 127.0.0.1 only.
 
-name: another-agentic-images
+name: adam-images
 
 x-mock-env: &mock-env
   # OpenCode: a custom @ai-sdk/openai provider pointing at mock-openai: that package
@@ -108,7 +108,7 @@ services:
   workspace-build:
     <<: *workspace
     profiles: ["build"]
-    image: another-agentic-images/workspace:local
+    image: adam-images/workspace:local
     build:
       context: .
       dockerfile: workspace/Dockerfile

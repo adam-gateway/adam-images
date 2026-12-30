@@ -51,7 +51,7 @@ ws="${tmp}/ws"
 mkdir "$ws"
 printf '{"image": "%s"}\n' "$image" > "${tmp}/dc.json"
 # The CLI finds its container by this label (and sets it on creation).
-idlabel="another-agentic-images.check=devcontainer-$$"
+idlabel="adam-images.check=devcontainer-$$"
 
 cleanup() {
   status=$?
