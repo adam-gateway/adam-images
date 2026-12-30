@@ -1,6 +1,6 @@
 ---
 name: change-image
-description: Add a tool to, or bump a pinned version in, an another-agentic-images image (agent-canvas/Dockerfile), release it, and roll it out to home-os. Use for any Dockerfile or image-workflow change.
+description: Add a tool to, or bump a pinned version in, an adam-images image (agent-canvas/Dockerfile), release it, and roll it out to home-os. Use for any Dockerfile or image-workflow change.
 ---
 
 # Changing an image

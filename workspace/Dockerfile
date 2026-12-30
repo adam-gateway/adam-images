@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 #
-# ghcr.io/vymalo/another-agentic-images/workspace — the same Rust + Flutter/Dart
+# ghcr.io/adam-gateway/adam-images/workspace — the same Rust + Flutter/Dart
 # + Node toolchains and coding-agent CLIs as agent-canvas, on a bare Debian,
 # without OpenHands Agent Canvas. The runtime image for coder agents that need
-# real toolchains but not the Agent Canvas UI (another-adam-rs).
+# real toolchains but not the Agent Canvas UI (adam-rs).
 #
 # Same recipe as agent-canvas: toolchains/install.sh, shared, so the two images
 # provide exactly the same tools. The pins below MUST equal agent-canvas's
@@ -120,7 +120,7 @@ ARG TOOLCHAIN_CACHE=/cache
 # last global install. Node, corepack and pnpm stay.
 ARG REMOVE_NPM=1
 
-LABEL org.opencontainers.image.source="https://github.com/vymalo/another-agentic-images" \
+LABEL org.opencontainers.image.source="https://github.com/adam-gateway/adam-images" \
       org.opencontainers.image.description="Lean workspace: Rust, Flutter/Dart and Node toolchains plus the Claude Code, Codex and OpenCode CLIs on Debian" \
       org.opencontainers.image.licenses="MIT"
 

@@ -1,9 +1,9 @@
-# another-agentic-images
+# adam-images
 
-[![Security scan](https://github.com/vymalo/another-agentic-images/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/vymalo/another-agentic-images/actions/workflows/security.yml)
+[![Security scan](https://github.com/adam-gateway/adam-images/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/adam-gateway/adam-images/actions/workflows/security.yml)
 [![ISO/IEC 27001: in preparation](https://img.shields.io/badge/ISO%2FIEC%2027001-in%20preparation-lightgrey)](SECURITY.md#how-we-check-this-repository)
 
-Container images for the another-agentic family (another-agentic-platform, another-agentic-system) and for self-hosting [OpenHands](https://github.com/OpenHands/OpenHands) Agent Canvas, with the toolchains already in them.
+Container images for the another-agentic family (adam-platform, adam-system) and for self-hosting [OpenHands](https://github.com/OpenHands/OpenHands) Agent Canvas, with the toolchains already in them.
 
 | Image | What |
 |---|---|
@@ -16,7 +16,7 @@ Container images for the another-agentic family (another-agentic-platform, anoth
 Pull an image by its immutable tag. Each image page lists its tags.
 
 ```sh
-docker pull ghcr.io/vymalo/another-agentic-images/workspace:<rust toolchain>-<sha7>
+docker pull ghcr.io/adam-gateway/adam-images/workspace:<rust toolchain>-<sha7>
 ```
 
 ## Use it
@@ -24,7 +24,7 @@ docker pull ghcr.io/vymalo/another-agentic-images/workspace:<rust toolchain>-<sh
 Name the `workspace` image in a repository's `.devcontainer/devcontainer.json`, as [Use it as a dev container](docs/dev-container.md) shows:
 
 ```jsonc
-{ "name": "my-project", "image": "ghcr.io/vymalo/another-agentic-images/workspace:1.100.0-<sha7>" }
+{ "name": "my-project", "image": "ghcr.io/adam-gateway/adam-images/workspace:1.100.0-<sha7>" }
 ```
 
 `agent-canvas` and `workspace` run the same install script, [`toolchains/install.sh`](toolchains/install.sh), so they provide identical base tools. `app-factory` layers App Factory tools on top of `workspace`. To build an image, run this from the repository root: `docker buildx build -f <image>/Dockerfile .`

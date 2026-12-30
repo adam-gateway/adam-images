@@ -1,4 +1,4 @@
-# Agent guide — another-agentic-images
+# Agent guide — adam-images
 
 `AGENTS.md` is a symlink to this file. Edit `CLAUDE.md` only.
 

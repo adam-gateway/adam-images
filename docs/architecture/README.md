@@ -1,6 +1,6 @@
 # Architecture
 
-The arc42 of another-agentic-images: one file per section, in the sections that have something true to say.
+The arc42 of adam-images: one file per section, in the sections that have something true to say.
 
 | File | Section | Mode | Last checked against the code |
 | --- | --- | --- | --- |

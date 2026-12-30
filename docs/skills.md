@@ -2,7 +2,7 @@
 
 Skills live in `.agents/skills/` (symlinked into `.claude/skills/`). The repo's
 own skill is `change-image`; start there for any image change. The others are
-vendored from `vymalo/another-adam-rs`, which provides them, and pinned in
+vendored from `adam-gateway/adam-rs`, which provides them, and pinned in
 `skills-lock.json`: update them with `npx skills update`, never by hand-editing
 their files. `change-image` is first-party and not in the lockfile.
 

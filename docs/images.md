@@ -2,13 +2,13 @@
 
 Container images for the another-agentic family and for self-hosting OpenHands
 Agent Canvas, with toolchains baked in. Renamed from `vymalo/openhand-images`
-on 2026-09-28.
+on 2026-09-28, and moved to `adam-gateway/adam-images` on 2026-12-30.
 
 | Image | Source | Consumed by |
 |---|---|---|
-| `ghcr.io/vymalo/another-agentic-images/agent-canvas` | `agent-canvas/Dockerfile` | `WhyThatFunction/home-os`, `charts/apps/values.yaml`, Application `agent-canvas` (netcup) |
-| `ghcr.io/vymalo/another-agentic-images/workspace` | `workspace/Dockerfile` | the adam-rs coder agent (`vymalo/another-adam-rs`): its base image, and (planned, its slice 7b) the default dev container for a repository without a `devcontainer.json` |
-| `ghcr.io/vymalo/another-agentic-images/app-factory` | `app-factory/Dockerfile` | App Factory workspace containers (`another-agentic-system` `compose.factory.yaml`, App Factory coder / dev containers) |
+| `ghcr.io/adam-gateway/adam-images/agent-canvas` | `agent-canvas/Dockerfile` | `WhyThatFunction/home-os`, `charts/apps/values.yaml`, Application `agent-canvas` (netcup) |
+| `ghcr.io/adam-gateway/adam-images/workspace` | `workspace/Dockerfile` | the adam-rs coder agent (`adam-gateway/adam-rs`): its base image, and (planned, its slice 7b) the default dev container for a repository without a `devcontainer.json` |
+| `ghcr.io/adam-gateway/adam-images/app-factory` | `app-factory/Dockerfile` | App Factory workspace containers (`adam-system` `compose.factory.yaml`, App Factory coder / dev containers) |
 
 `agent-canvas` is upstream `ghcr.io/openhands/agent-canvas` (pinned by tag
 **and** digest). It adds Rust, Flutter/Dart, corepack, sccache, the Claude Code,
@@ -65,7 +65,7 @@ fixture per language in `tools/lsp-fixtures/` that holds a deliberate error. It 
 fixture and a line in that script.
 
 `app-factory` (`app-factory/Dockerfile`, workflow `.github/workflows/app-factory.yml`)
-extends `ghcr.io/vymalo/another-agentic-images/workspace` via `ARG BASE_IMAGE`
+extends `ghcr.io/adam-gateway/adam-images/workspace` via `ARG BASE_IMAGE`
 (keeping `workspace/Dockerfile`, `agent-canvas/Dockerfile`, `toolchains/install.sh`,
 and `tools/check-pins.sh` untouched). It installs pinned `fsp`, `cratestack`,
 `sqlx-cli`, `flutter_rust_bridge_codegen` and `cargo-ndk` (into `/opt/cargo`
@@ -80,7 +80,9 @@ and zero Kubernetes/Helm/CNPG tools. Its workflow runs `check-devcontainer.sh`,
 `check-language-servers.sh`, a login-shell smoke test, and a dedicated Dart LSP
 probe (`dart language-server --protocol=lsp`) against `app-factory/lsp-fixture/`.
 
-> Renamed from `vymalo/openhand-images` on 2026-09-28. Images now publish to `ghcr.io/vymalo/another-agentic-images/...`; the old `ghcr.io/vymalo/openhand-images/agent-canvas` package keeps its existing tags but receives no new ones.
+> Renamed from `vymalo/openhand-images` on 2026-09-28. Images then published to `ghcr.io/vymalo/another-agentic-images/...`; the old `ghcr.io/vymalo/openhand-images/agent-canvas` package keeps its existing tags but receives no new ones.
+>
+> Moved from `vymalo/another-agentic-images` to `adam-gateway/adam-images` on 2026-12-30. New images publish to `ghcr.io/adam-gateway/adam-images/...`. The old packages keep their tags and get no new ones.
 
 ## Related
 
